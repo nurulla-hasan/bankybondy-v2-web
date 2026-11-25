@@ -37,7 +37,7 @@ import { peopleKeys } from "./people.hook";
 export const BOND_REQUESTS_PAGE_SIZE = 12;
 export const BOND_LINKS_PAGE_SIZE = 12;
 export const BOND_MATCHES_PAGE_SIZE = 10;
-const MATCHES_POLL_MS = 3_000;
+const MATCHES_POLL_MS = 1_000;
 
 export const bondKeys = {
   all: ["bonds"] as const,
