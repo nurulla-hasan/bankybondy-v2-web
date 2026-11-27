@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -8,40 +9,67 @@ import { useNextFilter } from "@/hooks/useNextFilter";
 import { cn } from "@/lib/utils";
 
 const SEARCH_KEY = "searchTerm";
-const DEBOUNCE_MS = 300;
+const DEBOUNCE_MS = 350;
 
-export function SearchInput() {
+export function SearchInput({ className }: { className?: string } = {}) {
   const t = useTranslations("Common");
   const { getFilter, updateFilter } = useNextFilter<typeof SEARCH_KEY>();
-  const value = getFilter(SEARCH_KEY);
+  const urlValue = getFilter(SEARCH_KEY);
+  const [localValue, setLocalValue] = useState(urlValue);
+  const isComposingRef = useRef(false);
+
+  // Sync external changes (URL clear, navigation) to local state
+  useEffect(() => {
+    setLocalValue(urlValue);
+  }, [urlValue]);
+
+  // Debounced commit to URL
+  useEffect(() => {
+    if (localValue === urlValue) return;
+
+    const timer = setTimeout(() => {
+      if (isComposingRef.current) return;
+      updateFilter(SEARCH_KEY, localValue || null, { resetPage: true });
+    }, DEBOUNCE_MS);
+
+    return () => clearTimeout(timer);
+  }, [localValue, urlValue, updateFilter]);
+
+  const handleClear = () => {
+    setLocalValue("");
+    updateFilter(SEARCH_KEY, null, { resetPage: true });
+  };
 
   return (
-    <div className={cn("relative w-full sm:max-w-64")}>
-      <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+    <div className={cn("relative w-full sm:max-w-64", className)}>
+      <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground pointer-events-none" />
 
       <Input
         type="text"
-        value={value}
-        onChange={(event) =>
-          updateFilter(SEARCH_KEY, event.target.value, {
-            debounce: DEBOUNCE_MS,
-          })
-        }
+        value={localValue}
+        onChange={(event) => setLocalValue(event.target.value)}
+        onCompositionStart={() => {
+          isComposingRef.current = true;
+        }}
+        onCompositionEnd={(event) => {
+          isComposingRef.current = false;
+          setLocalValue(event.currentTarget.value);
+        }}
         placeholder={t("searchPlaceholder")}
         aria-label={t("searchLabel")}
         className="pr-8 pl-9"
       />
 
-      {value && (
+      {localValue ? (
         <button
           type="button"
-          onClick={() => updateFilter(SEARCH_KEY, null)}
+          onClick={handleClear}
           className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer text-muted-foreground hover:text-foreground"
           aria-label={t("searchClear")}
         >
           <X className="size-3.5" />
         </button>
-      )}
+      ) : null}
     </div>
   );
 }
