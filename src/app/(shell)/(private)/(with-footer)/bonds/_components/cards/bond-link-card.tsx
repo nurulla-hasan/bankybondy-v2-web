@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { MessageCircle, Star, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -143,9 +144,16 @@ export function BondLinkCard({ link }: { link: RawBondLink }) {
 
       <AvatarGroup>
         {participants.map((participant) => (
-          <Avatar key={participant.id} size="sm" title={participant.name}>
-            <AvatarFallback>{getInitials(participant.name)}</AvatarFallback>
-          </Avatar>
+          <Link
+            key={participant.id}
+            href={`/people/${encodeURIComponent(participant.id)}`}
+            title={participant.name}
+            className="transition-transform hover:scale-110"
+          >
+            <Avatar size="sm" title={participant.name}>
+              <AvatarFallback>{getInitials(participant.name)}</AvatarFallback>
+            </Avatar>
+          </Link>
         ))}
       </AvatarGroup>
 

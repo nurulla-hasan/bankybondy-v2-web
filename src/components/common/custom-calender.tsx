@@ -30,6 +30,8 @@ interface CustomCalendarProps {
   disabled?: (date: Date) => boolean;
   className?: string;
   initialFocus?: boolean;
+  minDate?: Date;
+  maxDate?: Date;
 }
 
 const CustomCalendar = ({
@@ -39,13 +41,15 @@ const CustomCalendar = ({
   disabled,
   className,
   initialFocus,
+  minDate,
+  maxDate,
 }: CustomCalendarProps) => {
   const today = new Date();
   const [month, setMonth] = useState(selected || today);
   const [isYearView, setIsYearView] = useState(false);
   const calendarRef = useRef<HTMLDivElement>(null);
-  const startDate = new Date(1980, 6);
-  const endDate = new Date(2030, 6);
+  const startDate = minDate || new Date(1920, 0);
+  const endDate = maxDate || new Date(today.getFullYear() + 5, 11);
 
   const years = eachYearOfInterval({
     start: startOfYear(startDate),

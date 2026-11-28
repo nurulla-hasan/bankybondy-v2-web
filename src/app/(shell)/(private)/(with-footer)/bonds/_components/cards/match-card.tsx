@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useForm } from "@tanstack/react-form";
 import {
   ArrowLeft,
@@ -125,12 +126,18 @@ function PersonNode({
   label: string;
   isYou: boolean;
 }) {
-  return (
-    <div className="flex w-20 shrink-0 flex-col items-center gap-1 text-center sm:w-24">
+  const profileHref = isYou
+    ? "/profile"
+    : participant.id
+      ? `/people/${encodeURIComponent(participant.id)}`
+      : undefined;
+
+  const nodeContent = (
+    <div className="group flex w-20 shrink-0 flex-col items-center gap-1 text-center sm:w-24">
       <Avatar
         size="lg"
         className={cn(
-          "size-16",
+          "size-16 transition-transform group-hover:scale-105",
           isYou && "ring-2 ring-primary ring-offset-2 ring-offset-card",
         )}
       >
@@ -141,11 +148,19 @@ function PersonNode({
       </Avatar>
       <span
         title={participant.name}
-        className="w-full truncate text-xs font-semibold text-foreground"
+        className="w-full truncate text-xs font-semibold text-foreground transition-colors group-hover:text-primary"
       >
         {isYou ? label : participant.name.split(" ")[0]}
       </span>
     </div>
+  );
+
+  return profileHref ? (
+    <Link href={profileHref} className="transition-opacity hover:opacity-90">
+      {nodeContent}
+    </Link>
+  ) : (
+    nodeContent
   );
 }
 

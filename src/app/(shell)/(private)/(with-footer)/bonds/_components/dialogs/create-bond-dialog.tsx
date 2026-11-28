@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useForm } from "@tanstack/react-form";
 import { Gift, Globe, MapPin, Plus, Sparkles, X } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -15,7 +15,7 @@ import { FormInput } from "@/components/common/form-input";
 import { useCreateBondRequest } from "@/services";
 import { getErrorMessage, isBondLimitReachedError } from "@/lib/error";
 import { errorToast, successToast } from "@/lib/toast";
-import { createBondSchema, type CreateBondValues } from "@/validations";
+import { getCreateBondSchema, type CreateBondValues } from "@/validations";
 import { cn } from "@/lib/utils";
 
 function getFieldError(errors: unknown[] | undefined): string | undefined {
@@ -131,6 +131,20 @@ export function CreateBondDialog() {
   const createRequest = useCreateBondRequest();
   const [open, setOpen] = useState(false);
 
+  const schema = useMemo(
+    () =>
+      getCreateBondSchema({
+        offerRequired: t("offerRequired"),
+        wantRequired: t("wantRequired"),
+        offerMaxLength: t("offerMaxLength"),
+        wantMaxLength: t("wantMaxLength"),
+        descriptionMinLength: t("descriptionMinLength"),
+        descriptionMaxLength: t("descriptionMaxLength"),
+        radiusMin: t("radiusMin"),
+      }),
+    [t],
+  );
+
   const form = useForm({
     defaultValues: {
       offer: "",
@@ -140,7 +154,7 @@ export function CreateBondDialog() {
       radiusKm: 20,
     } as CreateBondValues,
     validators: {
-      onChange: createBondSchema,
+      onChange: schema,
     },
     onSubmit: ({ value }) => {
       createRequest.mutate(value, {

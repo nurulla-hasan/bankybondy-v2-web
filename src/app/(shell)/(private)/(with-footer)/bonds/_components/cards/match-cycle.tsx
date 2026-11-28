@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -138,15 +139,14 @@ export function MatchCycle({
 
       {participants.map((participant, index) => {
         const { x, y } = polarPoint(-90 + index * step, NODE_RADIUS);
+        const profileHref = participant.id ? `/people/${encodeURIComponent(participant.id)}` : undefined;
 
-        return (
+        const nodeContent = (
           <div
-            key={participant.id}
             title={participant.name}
-            className="absolute flex w-18 -translate-x-1/2 -translate-y-1/2 flex-col items-center"
-            style={{ left: `${x}%`, top: `${y}%` }}
+            className="group flex w-18 flex-col items-center"
           >
-            <Avatar size="lg">
+            <Avatar size="lg" className="transition-transform group-hover:scale-105">
               {participant.avatarUrl && (
                 <AvatarImage
                   src={participant.avatarUrl}
@@ -155,9 +155,28 @@ export function MatchCycle({
               )}
               <AvatarFallback />
             </Avatar>
-            <span className="mt-1 w-full truncate text-center text-xs font-medium text-foreground">
+            <span className="mt-1 w-full truncate text-center text-xs font-medium text-foreground transition-colors group-hover:text-primary">
               {participant.name.split(" ")[0]}
             </span>
+          </div>
+        );
+
+        return profileHref ? (
+          <Link
+            key={participant.id}
+            href={profileHref}
+            className="absolute -translate-x-1/2 -translate-y-1/2 transition-opacity hover:opacity-90"
+            style={{ left: `${x}%`, top: `${y}%` }}
+          >
+            {nodeContent}
+          </Link>
+        ) : (
+          <div
+            key={participant.id}
+            className="absolute -translate-x-1/2 -translate-y-1/2"
+            style={{ left: `${x}%`, top: `${y}%` }}
+          >
+            {nodeContent}
           </div>
         );
       })}
