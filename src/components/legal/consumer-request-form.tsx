@@ -21,7 +21,10 @@ function formatArgentinaDate(iso: string, locale: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
 
-  return new Intl.DateTimeFormat(locale === "en" ? "en-US" : "es-AR", {
+  const intlLocale =
+    locale === "en" ? "en-US" : locale === "bn" ? "bn-BD" : "es-AR";
+
+  return new Intl.DateTimeFormat(intlLocale, {
     timeZone: "America/Argentina/Buenos_Aires",
     dateStyle: "long",
     timeStyle: "short",

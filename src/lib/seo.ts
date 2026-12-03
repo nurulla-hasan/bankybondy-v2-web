@@ -53,7 +53,7 @@ export const SITE_URL = resolveSiteUrl();
 export const SITE_NAME = "Bankybondy";
 export const SITE_TWITTER = "@bankybondy";
 export const SITE_LOCALE = "es_AR";
-export const SITE_ALTERNATE_LOCALES = ["en_US"] as const;
+export const SITE_ALTERNATE_LOCALES = ["en_US", "bn_BD"] as const;
 
 export const OG_IMAGE_PATH = "/opengraph-image";
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
@@ -76,15 +76,18 @@ export const SITE_KEYWORDS = [
   "vínculos",
 ] as const;
 
-const SITE_DESCRIPTIONS: Record<"es" | "en", string> = {
+const SITE_DESCRIPTIONS: Record<"es" | "en" | "bn", string> = {
   es: "Bankybondy es una red de ayuda mutua: publicá lo que ofrecés y lo que buscás, encontrá personas con intereses en común e intercambiá habilidades, proyectos y tiempo en una comunidad verificada y sin algoritmos.",
   en: "Bankybondy is a mutual-help network: post what you offer and what you need, get matched with people who share your interests, and exchange skills, projects and time in a verified, algorithm-free community.",
+  bn: "Bankybondy একটি পারস্পরিক সহায়তার নেটওয়ার্ক: আপনি কী দিতে চান ও কী খুঁজছেন তা পোস্ট করুন, সমমনা মানুষের সাথে যুক্ত হোন এবং একটি যাচাইকৃত ও অ্যালগরিদম-মুক্ত কমিউনিটিতে দক্ষতা, প্রজেক্ট ও সময় বিনিময় করুন।",
 };
 
-export type SiteLocale = "es" | "en";
+export type SiteLocale = "es" | "en" | "bn";
 
 export function normalizeLocale(locale: string): SiteLocale {
-  return locale.startsWith("en") ? "en" : "es";
+  if (locale.startsWith("en")) return "en";
+  if (locale.startsWith("bn")) return "bn";
+  return "es";
 }
 
 export function getSiteDescription(locale: string): string {
@@ -92,7 +95,10 @@ export function getSiteDescription(locale: string): string {
 }
 
 export function getOpenGraphLocale(locale: string): string {
-  return normalizeLocale(locale) === "en" ? "en_US" : SITE_LOCALE;
+  const normalized = normalizeLocale(locale);
+  if (normalized === "en") return "en_US";
+  if (normalized === "bn") return "bn_BD";
+  return SITE_LOCALE;
 }
 
 export function absoluteUrl(path = "/"): string {
@@ -219,7 +225,7 @@ export function organizationSchema() {
         contactType: "customer support",
         email: "bankybondyar@gmail.com",
         telephone: "+5492262615847",
-        availableLanguage: ["es", "en"],
+        availableLanguage: ["es", "en", "bn"],
       },
     ],
   };
@@ -232,7 +238,7 @@ export function websiteSchema() {
     url: SITE_URL,
     name: SITE_NAME,
     description: SITE_DESCRIPTIONS.es,
-    inLanguage: ["es", "en"],
+    inLanguage: ["es", "en", "bn"],
     publisher: { "@id": ORGANIZATION_ID },
   };
 }
@@ -247,7 +253,7 @@ export function webApplicationSchema() {
     operatingSystem: "Web",
     browserRequirements: "Requires JavaScript",
     isAccessibleForFree: true,
-    inLanguage: ["es", "en"],
+    inLanguage: ["es", "en", "bn"],
     offers: {
       "@type": "Offer",
       price: "0",

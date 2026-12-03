@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Outfit } from "next/font/google";
+import { Plus_Jakarta_Sans, Outfit, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
 import Providers from "@/provider";
 import { NextIntlClientProvider } from "next-intl";
@@ -31,6 +31,13 @@ const outfit = Outfit({
   variable: "--font-heading",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const notoBengali = Noto_Sans_Bengali({
+  variable: "--font-bengali",
+  subsets: ["bengali"],
+  weight: ["300", "400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -153,7 +160,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${jakarta.variable} ${outfit.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${outfit.variable} ${notoBengali.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
         <JsonLd data={siteGraphSchema()} />
