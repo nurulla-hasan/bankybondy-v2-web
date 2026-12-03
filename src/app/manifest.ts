@@ -4,7 +4,7 @@ import { SITE_NAME, getSiteDescription } from "@/lib/seo";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${SITE_NAME} — Mutual-help network`,
+    name: `${SITE_NAME} - Creating reality together`,
     short_name: SITE_NAME,
     description: getSiteDescription("es"),
     id: "/",
@@ -16,7 +16,7 @@ export default function manifest(): MetadataRoute.Manifest {
     dir: "ltr",
     categories: ["social", "lifestyle", "productivity"],
     background_color: "#ffffff",
-    theme_color: "#12162b",
+    theme_color: "#ffffff",
     icons: [
       {
         src: "/icon.svg",

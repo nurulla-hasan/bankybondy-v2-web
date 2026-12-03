@@ -129,7 +129,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 grid gap-5 border-t border-border/70 pt-6 sm:grid-cols-3 sm:items-center">
+        <div className="mt-12 grid gap-5 border-t border-border/70 pt-6 text-center sm:grid-cols-3 sm:items-center sm:text-left">
           <p className="text-xs text-muted-foreground">
             {t("copyright", { year })}
           </p>
@@ -163,7 +163,7 @@ export function Footer() {
             </a>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground sm:justify-self-end">
+          <span className="inline-flex items-center justify-self-center gap-1.5 text-xs text-muted-foreground sm:justify-self-end">
             {t("madeWith")}
             <Heart className="size-3.5 fill-pink-accent/20 text-pink-accent" />
             <span>{t("byTeam")}</span>

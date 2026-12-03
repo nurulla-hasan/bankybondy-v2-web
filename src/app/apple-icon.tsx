@@ -17,18 +17,20 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#12162b",
+          background: "#ffffff",
         }}
       >
         <div
           style={{
+            width: 140,
+            height: 58,
             display: "flex",
             alignItems: "center",
+            justifyContent: "center",
             gap: 10,
-            padding: "18px 26px",
-            borderRadius: 999,
-            border: "4px solid rgba(99, 102, 241, 0.7)",
-            background: "#0c0f22",
+            borderRadius: "50%",
+            border: "4px solid rgba(99, 102, 241, 0.65)",
+            background: "#e4e9ff",
           }}
         >
           <div
@@ -36,15 +38,15 @@ export default function AppleIcon() {
               width: 14,
               height: 14,
               borderRadius: 999,
-              background: "#22b1cf",
+              background: "#00b4d8",
             }}
           />
           <div
             style={{
-              width: 54,
-              height: 18,
+              width: 52,
+              height: 16,
               borderRadius: 999,
-              background: "#4f46e5",
+              background: "#3b5bdb",
             }}
           />
           <div
@@ -52,7 +54,7 @@ export default function AppleIcon() {
               width: 14,
               height: 14,
               borderRadius: 999,
-              background: "#16b364",
+              background: "#059669",
             }}
           />
         </div>
