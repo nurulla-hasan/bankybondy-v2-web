@@ -47,6 +47,36 @@
   "categoryFriends": "Friends",
   "categorySubscription": "Subscription",
   "deleteNotification": "Delete notification",
-  "loadError": "Couldn't load notifications"
+  "loadError": "Couldn't load notifications",
+  "notificationItems": {
+    "matchTitle": "New match",
+    "matchMessage": "New matches appeared for your bond.",
+    "matchMessageLabeled": "New matches appeared for your bond (Offering: {offer} · Looking for: {want}).",
+    "encounterTitle": "Someone wants to meet",
+    "encounterMessage": "You came for the same reason: not to be alone. Start chatting?",
+    "giftReceivedTitle": "You received a gift",
+    "giftReceivedMessage": "Someone is giving you something without asking for anything in return.",
+    "giftGivenTitle": "You're giving a gift",
+    "giftGivenMessage": "Someone wants to receive what you're offering, with nothing in return.",
+    "doubleSurpriseTitle": "Double surprise",
+    "doubleSurpriseMessage": "Two surprises crossed paths. Coordinate together and enjoy.",
+    "tradeProposedTitle": "New trade proposal",
+    "tradeProposedMessage": "Someone chose you for a trade. Check out what they're bringing.",
+    "tradeCompletedTitle": "The circle closed",
+    "tradeCompletedMessage": "The trade is complete! How did it go?",
+    "tradeRejectedTitle": "A trade didn't go through",
+    "tradeRejectedMessage": "The proposal was declined. Your bonds remain active and looking for new trades.",
+    "tradeReminderTitle": "You have an open trade to close",
+    "tradeReminderMessage": "Mark the trade as completed so everyone's reviews can be recorded.",
+    "reviewTitle": "You have a new review",
+    "reviewMessage": "Someone shared how it went meeting with you.",
+    "friendRequestTitle": "New friend request",
+    "friendRequestMessage": "Someone wants to add you as a friend.",
+    "friendAcceptedTitle": "Request accepted",
+    "friendAcceptedMessage": "You're friends now. Say hello!",
+    "planLimitTitle": "You reached your plan limit",
+    "planLimitPremiumMessage": "You reached {limit} bonds! Upgrade to Premium for up to 1,000.",
+    "planLimitStandardMessage": "You reached {limit} bonds, your plan's limit! Upgrade to Standard for up to 100."
+  }
 }
 

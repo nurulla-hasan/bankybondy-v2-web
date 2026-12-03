@@ -41,6 +41,7 @@ import {
 } from "@/services";
 import { errorToast } from "@/lib/toast";
 import { getErrorMessage } from "@/lib/error";
+import { translateNotification } from "@/lib/translate-notification";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
@@ -527,6 +528,13 @@ export function NavbarNotifications({ className }: NavbarNotificationsProps) {
                 notifications.map((item) => {
                   const visual = TYPE_VISUALS[item.type] ?? DEFAULT_TYPE_VISUAL;
                   const Icon = visual.Icon;
+                  const localized = translateNotification(
+                    item,
+                    t as unknown as (
+                      key: string,
+                      values?: Record<string, string | number>
+                    ) => string
+                  );
 
                   return (
                     <div key={item._id} className="group relative">
@@ -546,11 +554,11 @@ export function NavbarNotifications({ className }: NavbarNotificationsProps) {
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-semibold text-foreground">
-                            {item.title}
+                            {localized.title}
                           </span>
-                          {item.message && (
+                          {localized.message && (
                             <span className="mt-0.5 block line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                              {item.message}
+                              {localized.message}
                             </span>
                           )}
                           <span className="text-muted-foreground/80 mt-1 flex items-center gap-1.5 text-xs">

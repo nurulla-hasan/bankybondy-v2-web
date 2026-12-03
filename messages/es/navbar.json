@@ -47,6 +47,36 @@
   "categoryFriends": "Amistades",
   "categorySubscription": "Suscripción",
   "deleteNotification": "Eliminar notificación",
-  "loadError": "No se pudieron cargar las notificaciones"
+  "loadError": "No se pudieron cargar las notificaciones",
+  "notificationItems": {
+    "matchTitle": "Nuevo match",
+    "matchMessage": "Aparecieron nuevos matches para tu vínculo.",
+    "matchMessageLabeled": "Aparecieron nuevos matches para tu vínculo (Ofrezco: {offer} · Busco: {want}).",
+    "encounterTitle": "Alguien quiere encontrarse",
+    "encounterMessage": "Vinieron a lo mismo: a no estar solos. ¿Empiezan a charlar?",
+    "giftReceivedTitle": "Te hacen un regalo",
+    "giftReceivedMessage": "Alguien te da algo sin pedir nada a cambio.",
+    "giftGivenTitle": "Estás regalando algo",
+    "giftGivenMessage": "Alguien quiere recibir algo tuyo, a cambio de nada.",
+    "doubleSurpriseTitle": "Doble sorpresa",
+    "doubleSurpriseMessage": "Se cruzaron dos sorpresas. Pónganse de acuerdo y disfruten.",
+    "tradeProposedTitle": "Te propusieron un trueque",
+    "tradeProposedMessage": "Alguien te eligió para un trueque. Entrá a ver qué te trae.",
+    "tradeCompletedTitle": "Se cerró el círculo",
+    "tradeCompletedMessage": "¡El trueque se completó! ¿Cómo estuvo?",
+    "tradeRejectedTitle": "Un trueque no se concretó",
+    "tradeRejectedMessage": "Se rechazó la propuesta. Tus vínculos siguen activos y buscando nuevos trueques.",
+    "tradeReminderTitle": "Te falta cerrar un trueque",
+    "tradeReminderMessage": "Marcá el trueque como completado para que se carguen las reseñas de todos.",
+    "reviewTitle": "Tenés una nueva reseña",
+    "reviewMessage": "Alguien contó cómo fue encontrarse con vos.",
+    "friendRequestTitle": "Nueva solicitud de amistad",
+    "friendRequestMessage": "Alguien quiere sumarte como amistad.",
+    "friendAcceptedTitle": "Aceptaron tu solicitud",
+    "friendAcceptedMessage": "Ya son amistades. Pasá a saludar.",
+    "planLimitTitle": "Llegaste al tope de tu plan",
+    "planLimitPremiumMessage": "¡Llegaste a {limit} vínculos! Pasá a Premium y tené hasta 1000.",
+    "planLimitStandardMessage": "¡Llegaste a {limit} vínculos, el tope de tu plan! Pasá a Standard y tené hasta 100."
+  }
 }
 
